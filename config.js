@@ -6,7 +6,7 @@
 //
 // 1. Create a project on supabase.com
 // 2. Project Settings -> API: copy "Project URL" and the "anon public" key
-// 3. Paste them below, between the quotes, then save this file and upload it
+// 3. Paste them below, between the quotes, then save this file and upload itw
 //    with the rest of the site.
 window.AH_CONFIG = {
     supabaseUrl: 'https://sekrrjharqfqomchzksx.supabase.co',
