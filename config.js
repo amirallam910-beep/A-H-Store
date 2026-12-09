@@ -9,7 +9,7 @@
 // 3. Paste them below, between the quotes, then save this file and upload it
 //    with the rest of the site.
 window.AH_CONFIG = {
-    supabaseUrl: '',
-    supabaseAnonKey: '',
+    supabaseUrl: 'https://sekrrjharqfqomchzksx.supabase.co/rest/v1/',
+    supabaseAnonKey: 'sb_publishable_sFrt3QP3EQY07OZodUd8aA_tumSD1fn',
     whatsappNumber: '201554966976',
 };
