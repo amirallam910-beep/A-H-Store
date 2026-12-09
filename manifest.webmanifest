@@ -1,0 +1,17 @@
+{
+  "name": "A&H | Amir & Hassan",
+  "short_name": "A&H",
+  "description": "Two minds, one vision. More than clothes, it's a lifestyle.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B0B0B",
+  "theme_color": "#0B0B0B",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
