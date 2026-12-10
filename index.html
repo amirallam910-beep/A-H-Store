@@ -23,8 +23,24 @@
     <link rel="apple-touch-icon" href="./icon-192.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <script src="./config.js"></script>
-    <script type="module" crossorigin src="./assets/index-BgCMMkXJ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C7hLnEcd.css">
+    <script>
+      // Paint the right theme before the first frame: the visitor's last choice,
+      // or the phone's own setting when they never chose one.
+      (function () {
+        try {
+          var mode = JSON.parse(localStorage.getItem('ah.theme.v1') || '"system"');
+          if (mode !== 'light' && mode !== 'dark') {
+            mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          }
+          document.documentElement.setAttribute('data-theme', mode);
+          document.documentElement.style.colorScheme = mode;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', mode === 'light' ? '#f6f3ee' : '#0b0b0b');
+        } catch (error) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-DTKJ89sd.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CI2L8HXk.css">
   </head>
   <body>
     <div id="root"></div>
