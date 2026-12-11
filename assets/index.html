@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>A&amp;H | Amir &amp; Hassan</title>
+    <meta name="description" content="A&amp;H. Two minds, one vision. More than clothes, it's a lifestyle. Hoodies, tees, a cap and a tote from the first drop." />
+    <meta name="theme-color" content="#0B0B0B" />
+    <meta property="og:site_name" content="A&amp;H" />
+    <meta property="og:title" content="A&amp;H | Amir &amp; Hassan" />
+    <meta property="og:description" content="Two minds, one vision. More than clothes, it's a lifestyle." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="./share.jpg" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="A&amp;H" />
+    <link rel="icon" href="./favicon.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script src="./config.js"></script>
+    <script>
+      // Paint the right theme before the first frame: the visitor's last choice,
+      // or the phone's own setting when they never chose one.
+      (function () {
+        try {
+          var mode = JSON.parse(localStorage.getItem('ah.theme.v1') || '"system"');
+          if (mode !== 'light' && mode !== 'dark') {
+            mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          }
+          document.documentElement.setAttribute('data-theme', mode);
+          document.documentElement.style.colorScheme = mode;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', mode === 'light' ? '#f2e9d8' : '#0b0b0b');
+        } catch (error) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-BIrGDqvY.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-PqK5gIjn.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
+      }
+    </script>
+  </body>
+</html>
