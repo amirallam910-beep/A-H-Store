@@ -43,15 +43,19 @@
       // A link that matches no page lands on the shop instead of an empty page.
       (function () {
         var known = ['/', '/shop', '/style', '/stylist', '/tryon', '/cart', '/wishlist', '/lookbook', '/story', '/faq', '/owner'];
-        var hash = location.hash.replace(/^#/, '');
-        if (hash.charAt(0) !== '/') return;
-        var path = hash.split('?')[0].replace(/\/+$/, '') || '/';
-        if (path === '/') return;
-        var match = known.some(function (route) {
-          return route.toLowerCase() === path.toLowerCase();
-        });
-        if (match || /^\/p\/[^/]+$/i.test(path)) return;
-        location.replace(location.pathname + location.search + '#/shop');
+        function check() {
+          var hash = location.hash.replace(/^#/, '');
+          if (hash.charAt(0) !== '/') return;
+          var path = hash.split('?')[0].replace(/\/+$/, '') || '/';
+          if (path === '/') return;
+          var match = known.some(function (route) {
+            return route.toLowerCase() === path.toLowerCase();
+          });
+          if (match || /^\/p\/[^/]+$/i.test(path)) return;
+          location.replace(location.pathname + location.search + '#/shop');
+        }
+        check();
+        window.addEventListener('hashchange', check);
       })();
     </script>
     <script type="module" crossorigin src="./assets/index-BIrGDqvY.js?v=20261214a"></script>
