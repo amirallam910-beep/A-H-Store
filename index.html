@@ -22,6 +22,15 @@
     <link rel="icon" href="./favicon.png" />
     <link rel="apple-touch-icon" href="./icon-192.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
+    <!-- Try-on is closed for now: nobody is processing the queue, so its entry
+         points are hidden and the route falls back to the shop. To reopen,
+         delete this style block and put '/tryon' back in the known list below. -->
+    <style>
+      a[href^='#/tryon'],
+      .ah-tryon-entry {
+        display: none !important;
+      }
+    </style>
     <script src="./config.js"></script>
     <script>
       // Paint the right theme before the first frame: the visitor's last choice,
@@ -42,7 +51,7 @@
     <script>
       // A link that matches no page lands on the shop instead of an empty page.
       (function () {
-        var known = ['/', '/shop', '/style', '/stylist', '/tryon', '/cart', '/wishlist', '/lookbook', '/story', '/faq', '/owner'];
+        var known = ['/', '/shop', '/style', '/stylist', '/cart', '/wishlist', '/lookbook', '/story', '/faq', '/owner'];
         function check() {
           var hash = location.hash.replace(/^#/, '');
           if (hash.charAt(0) !== '/') return;
